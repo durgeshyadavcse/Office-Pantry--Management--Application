@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log Consumption — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo"><div class="mark"></div> Office Pantry</div>
+    <div class="top-actions">
+      <span class="badge">Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="nav-title">Navigation</div>
+    <nav class="nav">
+      <a href="index.html"><span class="icon">home</span> Home</a>
+      <a href="admin-dashboard.html"><span class="icon">space_dashboard</span> Admin Dashboard</a>
+      <a class="active" href="log-consumption.html"><span class="icon">restaurant</span> Log Consumption</a>
+      <a href="vendor-dashboard.html"><span class="icon">storefront</span> Vendor Dashboard</a>
+      <a href="reports-invoice.html"><span class="icon">receipt_long</span> Reports & Invoices</a>
+      <a href="settings-profile.html"><span class="icon">settings</span> Settings / Profile</a>
+      <a href="login.html"><span class="icon">logout</span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Log Consumption</h1>
+    <p class="subtitle">Quickly add employee consumption with auto-suggestions and validation.</p>
+
+    <div class="card">
+      <div class="controls">
+        <select id="personType" class="select"><option value="Employee">Employee</option><option value="Visitor">Visitor</option></select>
+        <input id="employeeInput" class="input" type="text" placeholder="Employee/Visitor Name or ID" />
+        <input id="itemInput" class="input" type="text" placeholder="Item (e.g., Cappuccino)" />
+        <input id="qtyInput" class="input" type="number" value="1" min="1" style="width:120px" />
+        <input id="dateTimeInput" class="input" type="datetime-local" style="width:220px" />
+        <select id="paymentInput" class="select"><option>Cashless</option><option>Paid</option></select>
+        <button id="addEntry" class="button primary">Add</button>
+        <button id="updateEntry" class="button primary" style="display:none">Update</button>
+        <button id="clearEntry" class="button ghost">Clear</button>
+      </div>
+      <div class="footer-note">Tip: Type 2–3 letters to see item suggestions. Duplicate entries are auto-merged.</div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Today's Entries</h3>
+      <table class="table">
+        <thead><tr><th>Date/Time</th><th>Person</th><th>Type</th><th>Item</th><th>Qty</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="consumptionBody">
+          <tr>
+            <td>2025-09-21 11:15</td><td>K. Mehta</td><td>Employee</td><td>Cappuccino</td><td>1</td><td>Cashless</td><td><span class="row-badge success">Recorded</span></td>
+            <td><button class="button ghost" data-action="edit">Edit</button> <button class="button ghost" data-action="delete">Delete</button></td>
+          </tr>
+          <tr>
+            <td>2025-09-21 11:22</td><td>S. Das</td><td>Employee</td><td>Tea</td><td>1</td><td>Cashless</td><td><span class="row-badge success">Recorded</span></td>
+            <td><button class="button ghost" data-action="edit">Edit</button> <button class="button ghost" data-action="delete">Delete</button></td>
+          </tr>
+          <tr>
+            <td>2025-09-21 11:29</td><td>N. Kumar</td><td>Employee</td><td>Cookies</td><td>2</td><td>Paid</td><td><span class="row-badge warn">Low Stock</span></td>
+            <td><button class="button ghost" data-action="edit">Edit</button> <button class="button ghost" data-action="delete">Delete</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

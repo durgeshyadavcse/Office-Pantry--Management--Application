@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo"><div class="mark"></div> Office Pantry</div>
+    <div class="top-actions">
+      <span class="badge">Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="nav-title">Navigation</div>
+    <nav class="nav">
+      <a href="index.html"><span class="icon">home</span> Home</a>
+      <a class="active" href="admin-dashboard.html"><span class="icon">space_dashboard</span> Admin Dashboard</a>
+      <a href="log-consumption.html"><span class="icon">restaurant</span> Log Consumption</a>
+      <a href="vendor-dashboard.html"><span class="icon">storefront</span> Vendor Dashboard</a>
+      <a href="reports-invoice.html"><span class="icon">receipt_long</span> Reports & Invoices</a>
+      <a href="settings-profile.html"><span class="icon">settings</span> Settings / Profile</a>
+      <a href="login.html"><span class="icon">logout</span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Admin Dashboard</h1>
+    <p class="subtitle">Monitor pantry KPIs, consumption trends, and inventory health.</p>
+
+    <div class="controls mt-12">
+      <button class="button primary" onclick="location.href='reports-invoice.html'">View Reports</button>
+      <button class="button ghost" onclick="location.href='log-consumption.html'">Log Consumption</button>
+    </div>
+
+    <div class="grid cols-4">
+      <div class="card"><h3>Total Items</h3><div class="kpi">1,248 <small>in stock</small></div></div>
+      <div class="card"><h3>Today Consumption</h3><div class="kpi">267 <small>servings</small></div></div>
+      <div class="card"><h3>Low Stock</h3><div class="kpi">12 <small>SKUs</small></div></div>
+      <div class="card"><h3>Active Vendors</h3><div class="kpi">4 <small>partners</small></div></div>
+    </div>
+
+    <div class="grid cols-2 mt-16">
+      <div class="card">
+        <h3>Today Consumption (Servings)</h3>
+        <table class="table">
+          <thead><tr><th>Item</th><th>Qty</th><th>Trend</th></tr></thead>
+          <tbody>
+            <tr><td>Tea</td><td>124</td><td><span class="row-badge success">+8%</span></td></tr>
+            <tr><td>Coffee</td><td>98</td><td><span class="row-badge warn">+3%</span></td></tr>
+            <tr><td>Biscuits</td><td>45</td><td><span class="row-badge danger">-5%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Low Stock Alerts</h3>
+        <table class="table">
+          <thead><tr><th>Item</th><th>Remaining</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Milk</td><td>18 L</td><td><span class="row-badge danger">Reorder Now</span></td></tr>
+            <tr><td>Sugar</td><td>15 kg</td><td><span class="row-badge warn">Low</span></td></tr>
+            <tr><td>Paper Cups</td><td>600 pcs</td><td><span class="row-badge warn">Low</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid cols-2 mt-16">
+      <div class="card">
+        <h3>Weekly Consumption Trend</h3>
+        <canvas id="consumptionTrend" class="chart-box"></canvas>
+      </div>
+      <div class="card">
+        <h3>Inventory Status</h3>
+        <canvas id="inventoryBars" class="chart-box"></canvas>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Recent Consumption Logs</h3>
+      <table class="table">
+        <thead><tr><th>Time</th><th>Employee</th><th>Item</th><th>Qty</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>09:10</td><td>R. Singh</td><td>Espresso</td><td>1</td><td><span class="row-badge success">Recorded</span></td></tr>
+          <tr><td>09:22</td><td>A. Khan</td><td>Tea</td><td>1</td><td><span class="row-badge success">Recorded</span></td></tr>
+          <tr><td>10:05</td><td>M. Rao</td><td>Cookies</td><td>2</td><td><span class="row-badge warn">Low Stock</span></td></tr>
+          <tr><td>10:18</td><td>P. Patel</td><td>Milk</td><td>1</td><td><span class="row-badge danger">Stock Out Soon</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

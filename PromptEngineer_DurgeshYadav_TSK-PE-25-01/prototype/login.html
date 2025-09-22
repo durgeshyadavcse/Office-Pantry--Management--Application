@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="card auth-card">
+      <div class="brand-large">
+        <div class="mark"></div>
+        <div>
+          <div style="font-weight:700;font-size:18px">Office Pantry</div>
+          <div class="helper">Sign in to continue</div>
+        </div>
+      </div>
+
+      <div class="form">
+        <div class="field">
+          <label class="label" for="username">Username</label>
+          <input id="username" class="input" type="text" placeholder="username" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <input id="password" class="input" type="password" placeholder="••••••••" autocomplete="current-password" />
+          <label class="helper mt-8" style="display:inline-flex; align-items:center; gap:8px;"><input id="togglePwd" type="checkbox" /> Show password</label>
+        </div>
+        <div class="field">
+          <label class="label" for="role">Role</label>
+          <select id="role" class="select">
+            <option value="admin">Company Admin</option>
+            <option value="vendor">Vendor</option>
+          </select>
+        </div>
+        <label class="helper" style="display:inline-flex; align-items:center; gap:8px;"><input id="rememberMe" type="checkbox" /> Remember me</label>
+        <button id="loginBtn" class="button primary mt-8">Sign In</button>
+        <div id="loginError" class="helper mt-8" style="color: var(--danger);"></div>
+        <div class="helper mt-8">By signing in you agree to the Terms & Privacy.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      function qs(id){ return document.getElementById(id); }
+      const username = qs('username');
+      const password = qs('password');
+      const role = qs('role');
+      const loginBtn = qs('loginBtn');
+      const errorBox = qs('loginError');
+      const togglePwd = qs('togglePwd');
+      const remember = qs('rememberMe');
+
+      function validate(){
+        errorBox.textContent = '';
+        const u = (username.value || '').trim();
+        const p = (password.value || '').trim();
+        if(!u){ errorBox.textContent = 'Please enter your username.'; return false; }
+        if(!p){ errorBox.textContent = 'Please enter your password.'; return false; }
+        return true;
+      }
+
+      function signIn(){
+        if(!validate()) return;
+        // Persist simple session hints for prototype
+        try {
+          localStorage.setItem('op_user_role', role.value);
+          if (remember.checked) {
+            localStorage.setItem('op_username', username.value);
+          } else {
+            localStorage.removeItem('op_username');
+          }
+        } catch(e) { /* ignore storage errors in prototype */ }
+
+        if(role.value === 'vendor') {
+          location.href = 'vendor-dashboard.html';
+        } else {
+          location.href = 'admin-dashboard.html';
+        }
+      }
+
+      loginBtn.addEventListener('click', signIn);
+      [username, password].forEach(el => el.addEventListener('keydown', (e)=>{ if(e.key==='Enter') signIn(); }));
+      togglePwd.addEventListener('change', ()=>{ password.type = togglePwd.checked ? 'text' : 'password'; });
+
+      // Autofill remembered username (prototype convenience)
+      try {
+        const savedU = localStorage.getItem('op_username');
+        if(savedU) username.value = savedU;
+      } catch(e) {}
+    })();
+  </script>
+</body>
+</html>

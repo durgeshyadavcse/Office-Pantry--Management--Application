@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings / Profile — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo"><div class="mark"></div> Office Pantry</div>
+    <div class="top-actions">
+      <span class="badge">Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="nav-title">Navigation</div>
+    <nav class="nav">
+      <a href="index.html"><span class="icon">home</span> Home</a>
+      <a href="admin-dashboard.html"><span class="icon">space_dashboard</span> Admin Dashboard</a>
+      <a href="log-consumption.html"><span class="icon">restaurant</span> Log Consumption</a>
+      <a href="vendor-dashboard.html"><span class="icon">storefront</span> Vendor Dashboard</a>
+      <a href="reports-invoice.html"><span class="icon">receipt_long</span> Reports & Invoices</a>
+      <a class="active" href="settings-profile.html"><span class="icon">settings</span> Settings / Profile</a>
+      <a href="login.html"><span class="icon">logout</span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Settings / Profile</h1>
+    <p class="subtitle">Configure company branding, roles, limits, and personal profile.</p>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Company Branding</h3>
+        <div class="field"><label class="label">Company Name</label><input class="input" value="Acme Corp" /></div>
+        <div class="field mt-8"><label class="label">Theme Color</label><input class="input" type="color" value="#6c8bff" /></div>
+        <div class="field mt-8"><label class="label">Logo</label><button class="button ghost">Upload</button></div>
+        <div class="footer-note mt-8">Tip: Use a transparent PNG for best results.</div>
+      </div>
+      <div class="card">
+        <h3>Role & Access Control</h3>
+        <div class="field"><label class="label">Add Role</label><input class="input" placeholder="e.g., Pantry Manager" /></div>
+        <div class="field mt-8"><label class="label">Permissions</label>
+          <div class="controls">
+            <label class="tag"><input type="checkbox" checked> View Reports</label>
+            <label class="tag"><input type="checkbox" checked> Edit Inventory</label>
+            <label class="tag"><input type="checkbox"> Manage Billing</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid cols-2 mt-16">
+      <div class="card">
+        <h3>Account Management</h3>
+        <div class="grid cols-2">
+          <div class="field"><label class="label" for="currentPwd">Current Password</label><input id="currentPwd" class="input" type="password" placeholder="••••••••" /></div>
+          <div class="field"><label class="label" for="newPwd">New Password</label><input id="newPwd" class="input" type="password" placeholder="New password" /></div>
+          <div class="field"><label class="label" for="confirmPwd">Confirm New Password</label><input id="confirmPwd" class="input" type="password" placeholder="Confirm new password" /></div>
+          <div class="field" style="align-self:end"><button id="changePasswordBtn" class="button primary">Change Password</button></div>
+        </div>
+        <div class="controls mt-12">
+          <label class="tag"><input id="enable2fa" type="checkbox"> Enable 2FA</label>
+          <button id="setup2fa" class="button ghost">Set up 2FA</button>
+        </div>
+        <div id="accountMsg" class="footer-note mt-8"></div>
+      </div>
+
+      <div class="card">
+        <h3>Preferences</h3>
+        <div class="grid cols-2">
+          <div class="field"><label class="label" for="prefTheme">Theme</label>
+            <select id="prefTheme" class="select"><option value="system">System</option><option value="dark" selected>Dark</option><option value="light">Light</option></select>
+          </div>
+          <div class="field"><label class="label" for="prefCurrency">Currency</label>
+            <select id="prefCurrency" class="select"><option value="INR" selected>INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option></select>
+          </div>
+          <div class="field"><label class="label" for="prefTimezone">Time Zone</label>
+            <select id="prefTimezone" class="select"><option value="Asia/Kolkata" selected>Asia/Kolkata (IST)</option><option value="UTC">UTC</option><option value="America/Los_Angeles">America/Los_Angeles (PT)</option></select>
+          </div>
+          <div class="field"><label class="label">Notifications</label>
+            <div class="controls">
+              <label class="tag"><input id="notifEmail" type="checkbox" checked> Email</label>
+              <label class="tag"><input id="notifSms" type="checkbox"> SMS</label>
+              <label class="tag"><input id="notifPush" type="checkbox"> Push</label>
+            </div>
+          </div>
+        </div>
+        <div class="controls mt-12">
+          <button id="savePrefs" class="button primary">Save Preferences</button>
+        </div>
+        <div id="prefsMsg" class="footer-note mt-8"></div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Profile</h3>
+      <div class="grid cols-3">
+        <div class="field"><label class="label">Full Name</label><input class="input" value="Priya Sharma" /></div>
+        <div class="field"><label class="label">Email</label><input class="input" value="priya@acme.com" /></div>
+        <div class="field"><label class="label">Phone</label><input class="input" value="+91 98765 43210" /></div>
+        <div class="controls mt-12">
+          <button id="saveProfileBtn" class="button primary">Save Changes</button>
+          <button class="button ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports & Invoices — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo"><div class="mark"></div> Office Pantry</div>
+    <div class="top-actions">
+      <span class="badge">Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="nav-title">Navigation</div>
+    <nav class="nav">
+      <a href="index.html"><span class="icon">home</span> Home</a>
+      <a href="admin-dashboard.html"><span class="icon">space_dashboard</span> Admin Dashboard</a>
+      <a href="log-consumption.html"><span class="icon">restaurant</span> Log Consumption</a>
+      <a href="vendor-dashboard.html"><span class="icon">storefront</span> Vendor Dashboard</a>
+      <a class="active" href="reports-invoice.html"><span class="icon">receipt_long</span> Reports & Invoices</a>
+      <a href="settings-profile.html"><span class="icon">settings</span> Settings / Profile</a>
+      <a href="login.html"><span class="icon">logout</span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Reports & Invoices</h1>
+    <p class="subtitle">Filter by date, department, or vendor. Export as CSV or PDF.</p>
+
+    <div class="card">
+      <div class="controls">
+        <input id="repFrom" class="input" type="date" />
+        <input id="repTo" class="input" type="date" />
+        <select id="repDept" class="select"><option>All Departments</option><option>Engineering</option><option>Sales</option><option>HR</option></select>
+        <select id="repVendor" class="select"><option>All Vendors</option><option>DailyBrew</option><option>Snackify</option></select>
+        <button id="repApply" class="button primary">Apply</button>
+        <button id="repReset" class="button ghost">Reset</button>
+        <button id="repExportCsv" class="button ghost">Export CSV</button>
+        <button id="repExportPdf" class="button warn">Export PDF</button>
+      </div>
+    </div>
+
+    <div class="grid cols-2 mt-16">
+      <div class="card">
+        <h3>Cost Trend</h3>
+        <canvas id="costTrend" class="chart-box"></canvas>
+      </div>
+      <div class="card">
+        <h3>Top Items</h3>
+        <table class="table">
+          <thead><tr><th>Item</th><th>Qty</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Tea Bags</td><td>1,240</td><td>₹6,200</td></tr>
+            <tr><td>Coffee Beans</td><td>860</td><td>₹12,900</td></tr>
+            <tr><td>Cookies</td><td>1,020</td><td>₹4,050</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Invoices</h3>
+      <table class="table">
+        <thead><tr><th>Invoice #</th><th>Vendor</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>INV-8891</td><td>DailyBrew</td><td>10 Sep</td><td>₹14,520</td><td><span class="row-badge success">Paid</span></td><td><button class="button ghost">Download</button></td></tr>
+          <tr><td>INV-8894</td><td>Snackify</td><td>14 Sep</td><td>₹7,980</td><td><span class="row-badge warn">Pending</span></td><td><button class="button ghost">Download</button></td></tr>
+          <tr><td>INV-8897</td><td>DailyBrew</td><td>18 Sep</td><td>₹9,300</td><td><span class="row-badge danger">Overdue</span></td><td><button class="button ghost">Download</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

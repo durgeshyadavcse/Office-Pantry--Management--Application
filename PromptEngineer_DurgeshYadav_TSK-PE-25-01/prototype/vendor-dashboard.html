@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vendor Dashboard — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo"><div class="mark"></div> Office Pantry</div>
+    <div class="top-actions">
+      <span class="badge">Vendor</span>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="nav-title">Navigation</div>
+    <nav class="nav">
+      <a href="index.html"><span class="icon">home</span> Home</a>
+      <a href="admin-dashboard.html"><span class="icon">space_dashboard</span> Admin Dashboard</a>
+      <a href="log-consumption.html"><span class="icon">restaurant</span> Log Consumption</a>
+      <a class="active" href="vendor-dashboard.html"><span class="icon">storefront</span> Vendor Dashboard</a>
+      <a href="reports-invoice.html"><span class="icon">receipt_long</span> Reports & Invoices</a>
+      <a href="settings-profile.html"><span class="icon">settings</span> Settings / Profile</a>
+      <a href="login.html"><span class="icon">logout</span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Vendor Dashboard</h1>
+    <p class="subtitle">Manage purchase orders, deliveries, and restocking recommendations.</p>
+
+    <div class="grid cols-3">
+      <div class="card"><h3>Open POs</h3><div class="kpi">7 <small>awaiting delivery</small></div></div>
+      <div class="card"><h3>Deliveries Today</h3><div class="kpi">3 <small>scheduled</small></div></div>
+      <div class="card"><h3>Pending Invoices</h3><div class="kpi">5 <small>this week</small></div></div>
+    </div>
+
+    <div class="grid cols-2 mt-16">
+      <div class="card">
+        <h3>Weekly PO Trend</h3>
+        <canvas id="poTrend" class="chart-box"></canvas>
+      </div>
+      <div class="card">
+        <h3>Upcoming Deliveries</h3>
+        <table class="table">
+          <thead><tr><th>Date</th><th>PO #</th><th>Items</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>21 Sep</td><td>PO-1024</td><td>Milk, Tea</td><td><span class="row-badge success">On Time</span></td></tr>
+            <tr><td>22 Sep</td><td>PO-1025</td><td>Snacks</td><td><span class="row-badge warn">Confirm</span></td></tr>
+            <tr><td>23 Sep</td><td>PO-1026</td><td>Coffee</td><td><span class="row-badge danger">Delay Risk</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Recent Purchase Orders</h3>
+      <table class="table">
+        <thead><tr><th>PO #</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>PO-1019</td><td>18 Sep</td><td>₹12,400</td><td><span class="row-badge success">Delivered</span></td><td><button class="button ghost">View</button></td></tr>
+          <tr><td>PO-1020</td><td>19 Sep</td><td>₹7,150</td><td><span class="row-badge success">Delivered</span></td><td><button class="button ghost">View</button></td></tr>
+          <tr><td>PO-1023</td><td>20 Sep</td><td>₹9,980</td><td><span class="row-badge warn">Pending</span></td><td><button class="button ghost">View</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid cols-2 mt-16">
+      <div class="card">
+        <h3>Price Management</h3>
+        <table class="table">
+          <thead>
+            <tr><th>Item</th><th>Current Price (₹)</th><th>New Price (₹)</th><th>Total Sold (Month)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tea (cup)</td>
+              <td>10.00</td>
+              <td><input class="input price-input" type="number" step="0.5" min="0" value="10.00" data-item="Tea (cup)" style="width:140px" /></td>
+              <td>220</td>
+            </tr>
+            <tr>
+              <td>Coffee (cup)</td>
+              <td>15.00</td>
+              <td><input class="input price-input" type="number" step="0.5" min="0" value="15.00" data-item="Coffee (cup)" style="width:140px" /></td>
+              <td>160</td>
+            </tr>
+            <tr>
+              <td>Cookies (pack)</td>
+              <td>20.00</td>
+              <td><input class="input price-input" type="number" step="0.5" min="0" value="20.00" data-item="Cookies (pack)" style="width:140px" /></td>
+              <td>90</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="controls mt-12">
+          <button id="savePrices" class="button primary">Update Prices</button>
+          <button id="genMonthlyInvoice" class="button warn">Generate Monthly Invoice</button>
+          <button id="resetPrices" class="button ghost">Reset</button>
+        </div>
+        <div class="footer-note">Note: Price changes will reflect on the next invoice cycle.</div>
+      </div>
+
+      <div class="card">
+        <h3>Sales Monitoring</h3>
+        <canvas id="salesTrend" class="chart-box"></canvas>
+        <table class="table mt-12">
+          <thead><tr><th>Time</th><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>09:10</td><td>Coffee</td><td>12</td><td>₹180</td></tr>
+            <tr><td>10:45</td><td>Tea</td><td>20</td><td>₹200</td></tr>
+            <tr><td>11:30</td><td>Cookies</td><td>8</td><td>₹160</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Invoice Generation</h3>
+      <div class="controls">
+        <input id="invFrom" class="input" type="date" />
+        <input id="invTo" class="input" type="date" />
+        <select id="invVendor" class="select">
+          <option>DailyBrew</option>
+          <option>Snackify</option>
+        </select>
+        <button id="genInvoiceCsv" class="button warn">Generate Invoice CSV</button>
+      </div>
+      <div class="footer-note">Select a date range to generate a vendor invoice as CSV.</div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

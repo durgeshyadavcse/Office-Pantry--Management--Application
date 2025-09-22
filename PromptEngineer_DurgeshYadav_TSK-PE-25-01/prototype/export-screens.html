@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Export Screens — Office Pantry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    body { padding: 20px; }
+    .exporter { max-width: 1100px; margin: 0 auto; }
+    .panel { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    iframe { width: 1366px; height: 900px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .spacer { height: 12px; }
+    .tip { color: var(--muted); font-size: 12px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+<div class="exporter">
+  <h1 class="page-title">Export Screens (PNG)</h1>
+  <p class="subtitle">Render any prototype page below and export as PNG with an optional navigation flow label.</p>
+
+  <div class="panel">
+    <div class="row">
+      <label class="label">Screen</label>
+      <select id="screenSelect" class="select">
+        <option value="login.html" data-filename="Login_Screen.png">Login</option>
+        <option value="admin-dashboard.html" data-filename="Admin_Dashboard.png">Admin Dashboard</option>
+        <option value="log-consumption.html" data-filename="Log_Consumption.png">Log Consumption</option>
+        <option value="vendor-dashboard.html" data-filename="Vendor_Dashboard.png">Vendor Dashboard</option>
+        <option value="reports-invoice.html" data-filename="Reports_Invoice.png">Reports & Invoices</option>
+        <option value="settings-profile.html" data-filename="Settings_Profile.png">Settings / Profile</option>
+      </select>
+      <label class="label">File name</label>
+      <input id="fileName" class="input" style="width:260px" value="Login_Screen.png" />
+      <label class="label">Flow label (optional)</label>
+      <input id="flowLabel" class="input" style="width:360px" placeholder="e.g., Login → Admin Dashboard → Reports" />
+      <button id="loadBtn" class="button ghost">Load Screen</button>
+      <button id="captureBtn" class="button primary">Capture & Download</button>
+      <button id="batchBtn" class="button warn">Batch Export All</button>
+    </div>
+    <div id="status" class="tip">Tip: After switching screen, click "Load Screen" first, wait a second for fonts to render, then "Capture & Download". If images look blank, open this page via a local web server (http://) instead of file:// to avoid CORS/font restrictions.</div>
+  </div>
+
+  <div class="spacer"></div>
+  <iframe id="preview" src="login.html"></iframe>
+</div>
+
+<script>
+(function(){
+  const select = document.getElementById('screenSelect');
+  const fileName = document.getElementById('fileName');
+  const flowLabel = document.getElementById('flowLabel');
+  const loadBtn = document.getElementById('loadBtn');
+  const captureBtn = document.getElementById('captureBtn');
+  const iframe = document.getElementById('preview');
+
+  function updateDefaultName(){
+    const opt = select.options[select.selectedIndex];
+    const def = opt.getAttribute('data-filename') || 'Screen.png';
+    fileName.value = def;
+  }
+  updateDefaultName();
+
+  select.addEventListener('change', updateDefaultName);
+  loadBtn.addEventListener('click', () => {
+    iframe.src = select.value;
+  });
+
+  async function waitForFonts(doc){
+    try { if (doc.fonts && doc.fonts.ready) await doc.fonts.ready; } catch(e){}
+    return new Promise(res => setTimeout(res, 300));
+  }
+
+  async function captureOnce(customLabel){
+    const status = document.getElementById('status');
+    try {
+      status.textContent = 'Rendering…';
+      const doc = iframe.contentWindow.document;
+      await waitForFonts(doc);
+      const node = doc.documentElement; // full page
+      const canvas = await html2canvas(node, { useCORS: true, allowTaint: true, logging: false, backgroundColor: '#0f1221', scale: 2 });
+
+      // Add optional flow label overlay
+      const label = (typeof customLabel === 'string' ? customLabel : (flowLabel.value || '').trim());
+      let outCanvas = canvas;
+      if (label) {
+        const c2 = document.createElement('canvas');
+        c2.width = canvas.width; c2.height = canvas.height;
+        const ctx2 = c2.getContext('2d');
+        ctx2.drawImage(canvas, 0, 0);
+        const pad = 16;
+        ctx2.font = '600 28px Inter, Arial, sans-serif';
+        const textW = ctx2.measureText(label).width;
+        const boxW = textW + pad*2;
+        const boxH = 48;
+        const x = c2.width - boxW - 40;
+        const y = 30;
+        ctx2.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx2.fillRect(x, y, boxW, boxH);
+        ctx2.strokeStyle = 'rgba(255,255,255,0.25)';
+        ctx2.strokeRect(x, y, boxW, boxH);
+        ctx2.fillStyle = '#ffffff';
+        ctx2.fillText(label, x + pad, y + 32);
+        outCanvas = c2;
+      }
+
+      const name = (fileName.value || 'Screen.png').replace(/\s+/g,'_');
+      outCanvas.toBlob((blob) => {
+        if (!blob) throw new Error('Canvas toBlob failed');
+        const link = document.createElement('a');
+        link.download = name;
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href), 1000);
+        status.textContent = `Saved ${name}`;
+      }, 'image/png');
+    } catch (e) {
+      alert('Capture failed in this browser context. Open export-screens.html via a local server (http://) and retry.');
+      console.error(e);
+    }
+  }
+
+  captureBtn.addEventListener('click', () => captureOnce());
+
+  // Batch export all in predefined order with default labels
+  const batchBtn = document.getElementById('batchBtn');
+  batchBtn.addEventListener('click', async () => {
+    const tasks = [
+      { page: 'login.html', name: 'Login_Screen.png', label: 'Login → Admin Dashboard / Vendor Dashboard' },
+      { page: 'admin-dashboard.html', name: 'Admin_Dashboard.png', label: 'Login → Admin Dashboard → View Reports' },
+      { page: 'log-consumption.html', name: 'Log_Consumption.png', label: 'Admin Dashboard → Log Consumption → Save Entries' },
+      { page: 'vendor-dashboard.html', name: 'Vendor_Dashboard.png', label: 'Login → Vendor Dashboard → Update Prices → Generate Invoice' },
+      { page: 'reports-invoice.html', name: 'Reports_Invoice.png', label: 'Admin Dashboard → Reports & Invoices → Export CSV/PDF' },
+      { page: 'settings-profile.html', name: 'Settings_Profile.png', label: 'Admin Dashboard → Settings → Update Preferences/2FA' }
+    ];
+    const status = document.getElementById('status');
+    for (const t of tasks) {
+      select.value = t.page; updateDefaultName(); fileName.value = t.name; iframe.src = t.page;
+      status.textContent = `Loading ${t.page}…`;
+      await new Promise(res=>setTimeout(res, 800));
+      await captureOnce(t.label);
+      await new Promise(res=>setTimeout(res, 400));
+    }
+    status.textContent = 'Batch export complete.';
+  });
+})();
+</script>
+</body>
+</html>
